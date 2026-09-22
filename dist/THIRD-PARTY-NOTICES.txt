@@ -1,0 +1,6 @@
+Tesseract.js 6.0.1, Tesseract.js-core 6.0.0, and English trained data are distributed under Apache License 2.0.
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/naptha/tessdata
+The applicable license files and worker bundle notices are included in vendor/.
+OCR is processed on the device. No receipt images are sent to these projects or any OCR service.

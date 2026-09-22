@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172e55"><meta name="description" content="你的英国日常账本。英镑记账、月度统计与本地导入备份。">
+  <title>英镑口袋账</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%232a59e5'/%3E%3Ctext x='32' y='46' text-anchor='middle' fill='white' font-size='48' font-family='Arial'%3E£%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="./" aria-label="英镑口袋账首页"><span class="brand-mark">£</span><span>英镑口袋账<small>POCKET LEDGER</small></span></a>
+  <div class="side-label">我的账本</div><div class="nav-active"><span>▤</span> 英国日常 <span class="currency-tag">GBP</span></div>
+  <div class="side-bottom"><div class="local-icon">⌁</div><strong>账本，留在你手里。</strong><p>账目仅保存在当前设备。<br>记得定期导出完整备份。</p><button class="side-backup" data-action="backup">导出完整备份 <span>↗</span></button></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">YOUR EVERYDAY IN THE UK</div><h1>英国日常</h1></div><div class="header-actions"><span class="local-badge">本机保存</span><button class="button secondary" id="import-open">↓ 导入账本</button><button class="button secondary" id="data-open">备份与导出</button></div></header>
+  <div class="monthbar"><div class="month-control"><button class="icon-button" id="prev-month" aria-label="上个月">‹</button><label class="sr-only" for="month">查看月份</label><input id="month" type="month" aria-label="查看月份"><button class="icon-button" id="next-month" aria-label="下个月">›</button></div><button class="text-button" id="this-month">回到本月</button></div>
+  <div id="storage-warning" class="notice danger" hidden role="alert"></div>
+  <section class="summary-grid" aria-label="本月概览">
+    <div class="summary total-card"><div class="card-label">本月净支出 <span class="pill">GBP</span></div><div class="hero-amount" id="month-total">£0.00</div><div class="card-foot"><span id="entry-count">0 笔记录</span><span id="refund-total">退款 £0.00</span></div></div>
+    <div class="summary budget-card"><div class="card-label">月度预算<button class="text-button" id="budget-open">设置预算 ↗</button></div><div class="budget-amount" id="budget-remaining">还没有设置</div><div class="progress-track"><div id="budget-progress"></div></div><div class="muted" id="budget-caption">设一个预算，让花销心里有数。</div></div>
+  </section>
+  <div class="workspace">
+    <div class="ledger-column">
+      <section class="panel ledger-panel"><div class="section-header"><h2>本月账目 <span id="list-count" class="count-badge">0</span></h2><span class="muted">按日期排列</span></div><div id="entries" class="entries"><div class="empty"><span class="empty-symbol">£</span><h3>从第一笔花销开始</h3><p>一杯咖啡、一趟地铁，都可以记在这里。</p><button class="text-button" id="empty-add">记一笔 →</button></div></div></section>
+      <section class="panel breakdown-panel"><div class="section-header"><h2>花在哪里</h2><span class="muted">支出分类 · 不含退款</span></div><div id="breakdown"><p class="empty-small">记下花销后，这里会显示分类统计。</p></div></section>
+    </div>
+    <section class="panel entry-panel" id="entry-panel"><div class="section-header"><h2 id="entry-title">记一笔</h2><span class="tiny-label">A LITTLE, EVERY DAY</span></div>
+      <form id="entry-form"><input type="hidden" id="entry-id"><div class="segmented"><label><input type="radio" name="kind" value="expense" checked><span>支出</span></label><label><input type="radio" name="kind" value="refund"><span>退款 / 返现</span></label></div>
+      <label for="amount">金额</label><div class="amount-input"><span>£</span><input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off" required maxlength="14" aria-label="金额（英镑）"><span class="amount-unit">GBP</span></div>
+      <fieldset class="categories-field"><legend>分类</legend><div class="category-grid" id="category-choices"></div></fieldset>
+      <label for="date">日期</label><input type="date" id="date" required min="1900-01-01" max="2100-12-31">
+      <label for="note">备注 <span class="optional">选填</span></label><input id="note" placeholder="例如：Tesco 每周采购" maxlength="200" autocomplete="off">
+      <p id="entry-error" class="form-error" role="alert"></p><div class="form-actions"><button class="button primary" type="submit" id="save-entry">＋ 保存这笔</button><button class="button secondary" type="button" id="cancel-edit" hidden>取消</button></div>
+      <p class="save-hint">保存在本机，刷新页面后仍在。</p></form>
+    </section>
+  </div>
+  <footer><span>英镑口袋账 · GBP £</span><button class="text-button" id="help-open">添加到手机桌面与备份说明</button></footer>
+</main>
+<dialog id="budget-dialog"><div class="dialog-heading"><h2>设置月度预算</h2><button class="icon-button close" aria-label="关闭">×</button></div><p class="muted" id="budget-month-label"></p><form id="budget-form"><label for="budget-input">预算（英镑）</label><input id="budget-input" inputmode="decimal" placeholder="例如 1500.00" required><p class="form-error" id="budget-error" role="alert"></p><div class="dialog-actions"><button class="button secondary" type="button" id="budget-remove">移除本月预算</button><button class="button primary">保存预算</button></div></form></dialog>
+<dialog id="data-dialog"><div class="dialog-heading"><h2>备份与导出</h2><button class="icon-button close" aria-label="关闭">×</button></div><p class="muted">换设备或清理浏览器前，请先导出完整备份。</p><button class="export-option" data-action="backup"><span class="option-icon">↗</span><span><strong>完整备份 · JSON</strong><small>全部账目与预算，可重新导入恢复。</small></span></button><button class="export-option" id="export-csv"><span class="option-icon">▤</span><span><strong>本月账目 · CSV</strong><small>可用 Excel、Numbers 或其他表格软件打开。</small></span></button><p class="muted" id="backup-status"></p></dialog>
+<dialog id="import-dialog" class="wide-dialog"><div class="dialog-heading"><h2>导入账本</h2><button class="icon-button close" aria-label="关闭">×</button></div><p class="muted">支持 CSV 表格和本程序的 JSON 备份。文件仅在本机读取。</p><div class="import-file"><label for="import-file">选择账本文件</label><input id="import-file" type="file" accept=".csv,.tsv,.json,text/csv,application/json"><span class="muted">CSV：5 MB / 20,000 条 · JSON：20 MB / 50,000 条 · 仅 GBP</span></div><button class="text-button" id="template-download">下载 CSV 模板 ↗</button><div id="import-mapping" hidden><h3>对应账本里的列</h3><div class="mapping-grid" id="mapping-grid"></div><div class="mapping-grid"><label>日期顺序<select id="import-date-order"><option value="dmy">日 / 月 / 年（英国）</option><option value="mdy">月 / 日 / 年</option></select></label><label>金额正负含义<select id="import-sign"><option value="positive">正数是支出，负数是退款</option><option value="negative">负数是支出，正数是退款</option></select></label></div><p class="muted">如选择收支类型列，将优先按该列判断；收入和转账会跳过。</p></div><p class="form-error" id="import-error" role="alert"></p><div id="import-result" hidden><div class="import-stats" id="import-stats"></div><label class="check-label"><input type="checkbox" id="skip-duplicates" checked><span id="duplicate-description">跳过与现有账目或文件内完全相同的记录</span></label><label class="check-label" id="import-budgets-label" hidden><input type="checkbox" id="import-budgets">同时导入备份里的预算（保留已设预算）</label><div id="preview-table" class="preview-table"></div><details id="import-issues" hidden><summary id="import-issues-title"></summary><ul id="import-issues-list"></ul></details><p class="muted">只追加已确认的记录，不会覆盖现有账目。预览最多显示 8 条。</p></div><div class="dialog-actions"><button class="button secondary close">取消</button><button class="button primary" id="import-confirm" disabled>确认导入</button></div></dialog>
+<dialog id="delete-dialog"><div class="dialog-heading"><h2>删除这笔记录？</h2><button class="icon-button close" aria-label="关闭">×</button></div><p id="delete-description"></p><p class="muted">删除后可以通过底部提示撤销。</p><div class="dialog-actions"><button class="button secondary close">保留</button><button class="button destructive" id="delete-confirm">删除记录</button></div></dialog>
+<dialog id="help-dialog"><div class="dialog-heading"><h2>随手记，也记得备份</h2><button class="icon-button close" aria-label="关闭">×</button></div><h3>添加到手机桌面</h3><p>iPhone：在 Safari 打开账本，点分享 → 添加到主屏幕。</p><p>Android：在 Chrome 打开账本，打开菜单 → 添加到主屏幕或安装应用。</p><h3>账目存在哪里？</h3><p>仅保存在当前浏览器、当前网址下。不同设备或浏览器不会自动同步；无痕模式或清除网站数据可能删除账目。</p><h3>备份与迁移</h3><p>在「备份与导出」中下载完整 JSON 备份。到新设备打开同一账本网址，导入该文件即可恢复。CSV 适合查看和整理，完整备份更适合迁移。</p><h3>导入其他账本</h3><p>先从原记账软件导出 CSV，再选择对应的日期、金额等列。Excel 文件请先另存为 UTF-8 CSV。不同币种不会自动换算；导入前请核对预览。</p><p id="offline-status" class="muted">首次加载需要网络；离线准备完成后，可在本机继续记账。</p></dialog>
+<div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" hidden>撤销</button></div>
+<script type="module" src="./app.mjs"></script>
+</body></html>
