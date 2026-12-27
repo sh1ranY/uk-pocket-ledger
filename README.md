@@ -1,3 +1,5 @@
+![Pocket Ledger: offline expenses with on-device receipt OCR](assets/cover.jpg)
+
 # UK Pocket Ledger
 
 A mobile-friendly GBP expense tracker with a Chinese interface, local receipt OCR, offline support, and import/export. A personal software project by Peixuan Yang, developed with AI-assisted tooling.
